@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Aniversario</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Montserrat:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0a0a0a;
+            --secondary: #1a1a1a;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-4: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--primary);
+            color: #ffffff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Music Player */
+        .music-player {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            padding: 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            min-width: 300px;
+        }
+
+        .music-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .music-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            background: var(--gradient-1);
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        .music-info {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            text-align: center;
+        }
+
+        .volume-control {
+            margin-top: 15px;
+            width: 100%;
+        }
+
+        .volume-slider {
+            width: 100%;
+            height: 5px;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.2);
+            outline: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            cursor: pointer;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-1);
+            border-radius: 2px;
+            width: 0%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-1);
+            opacity: 0.1;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            padding: 20px;
+            max-width: 1000px;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 6rem;
+            font-weight: 900;
+            margin-bottom: 30px;
+            letter-spacing: -3px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 30%, #f093fb 60%, #fee140 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 1s ease, textShine 3s ease-in-out infinite;
+        }
+
+        @keyframes textShine {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+
+        .hero-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 300;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease 0.2s both;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero-date {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            opacity: 0.7;
+            animation: fadeInUp 1s ease 0.4s both;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+
+        .scroll-indicator::after {
+            content: '↓';
+            font-size: 2rem;
+            opacity: 0.5;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 100px 20px;
+            background: var(--secondary);
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+        }
+
+        .stat-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            opacity: 0.6;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 600;
+        }
+
+        /* Bible Section */
+        .bible-section {
+            padding: 150px 20px;
+            background: var(--primary);
+        }
+
+        .bible-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .bible-icon {
+            font-size: 5rem;
+            margin-bottom: 40px;
+            opacity: 0.4;
+        }
+
+        .bible-verse {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            font-style: italic;
+            font-weight: 700;
+            background: var(--gradient-3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .bible-reference {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem;
+            opacity: 0.7;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Carousel Section */
+        .carousel-section {
+            padding: 150px 20px;
+            background: var(--secondary);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 80px;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -2px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: var(--gradient-2);
+            margin: 30px auto 0;
+            border-radius: 2px;
+        }
+
+        .carousel-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            height: 600px;
+            perspective: 1000px;
+        }
+
+        .carousel-track {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .carousel-slide.active {
+            z-index: 10;
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .carousel-slide.active img {
+            box-shadow: 0 30px 80px rgba(240, 147, 251, 0.4);
+        }
+
+        .carousel-slide.prev {
+            z-index: 5;
+            transform: scale(0.8) translateX(-60%);
+            opacity: 0.5;
+            filter: blur(2px);
+        }
+
+        .carousel-slide.next {
+            z-index: 5;
+            transform: scale(0.8) translateX(60%);
+            opacity: 0.5;
+            filter: blur(2px);
+        }
+
+        .carousel-slide.hidden {
+            opacity: 0;
+            transform: scale(0.5);
+            pointer-events: none;
+        }
+
+        .carousel-controls {
+            position: absolute;
+            bottom: -80px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 20;
+        }
+
+        .carousel-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            cursor: pointer;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-btn:hover {
+            background: var(--gradient-2);
+            transform: scale(1.15);
+        }
+
+        .carousel-indicators {
+            position: absolute;
+            bottom: -130px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+        }
+
+        .indicator {
+            width: 50px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 3px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .indicator.active {
+            background: var(--gradient-2);
+            width: 70px;
+        }
+
+        /* Timeline Section */
+        .timeline-section {
+            padding: 150px 20px;
+        }
+
+        .timeline-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 80px;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .timeline-date {
+            flex-shrink: 0;
+            width: 150px;
+            text-align: right;
+            padding-top: 10px;
+        }
+
+        .timeline-date-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .timeline-date-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            opacity: 0.6;
+            margin-top: 5px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .timeline-line {
+            width: 3px;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05));
+        }
+
+        .timeline-dot {
+            width: 16px;
+            height: 16px;
+            background: var(--gradient-2);
+            border-radius: 50%;
+            position: relative;
+            top: 20px;
+            left: -6.5px;
+            animation: pulse 2s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .timeline-content {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 35px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateX(10px);
+        }
+
+        .timeline-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .timeline-content p {
+            opacity: 0.8;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        /* Message Section */
+        .message-section {
+            padding: 150px 20px;
+            background: var(--secondary);
+            text-align: center;
+        }
+
+        .message-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .message-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 50px;
+            background: var(--gradient-4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .message-text {
+            font-size: 1.4rem;
+            line-height: 2.2;
+            opacity: 0.85;
+            margin-bottom: 35px;
+            font-weight: 300;
+        }
+
+        .message-highlight {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-top: 50px;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-style: italic;
+        }
+
+        /* Memories Section */
+        .memories-section {
+            padding: 150px 20px;
+        }
+
+        .memories-grid {
+            max-width: 1200px;
+            margin: 60px auto 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+        }
+
+        .memory-card {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 40px;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s ease;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .memory-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-15px);
+        }
+
+        .memory-icon {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+        }
+
+        .memory-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 18px;
+            font-weight: 700;
+        }
+
+        .memory-text {
+            opacity: 0.75;
+            line-height: 1.9;
+            font-size: 1.05rem;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 120px 20px;
+            text-align: center;
+            background: var(--secondary);
+        }
+
+        .footer-heart {
+            font-size: 5rem;
+            margin-bottom: 30px;
+            animation: heartbeat 1.5s ease infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.15); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.15); }
+        }
+
+        .footer-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 25px;
+        }
+
+        .footer-date {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem;
+            opacity: 0.7;
+            letter-spacing: 2px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 3.5rem; }
+            .carousel-container { height: 400px; }
+            .carousel-slide { width: 300px; height: 300px; }
+            .section-title { font-size: 2.5rem; }
+            .stats-container { grid-template-columns: repeat(2, 1fr); }
+            .bible-verse { font-size: 2rem; }
+            .timeline-item { flex-direction: column; }
+            .timeline-date { text-align: left; width: 100%; }
+            .timeline-line { display: none; }
+            .memories-grid { grid-template-columns: 1fr; }
+            .music-player { bottom: 20px; right: 20px; left: 20px; min-width: auto; }
+        }
+
+        html { scroll-behavior: smooth; }
+
+        ::-webkit-scrollbar { width: 12px; }
+        ::-webkit-scrollbar-track { background: var(--primary); }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(to bottom, #667eea, #764ba2); border-radius: 6px; }
+    </style>
+</head>
+<body>
+    <!-- Music Player -->
+    <div class="music-player">
+        <div class="music-controls">
+            <button class="music-btn" onclick="prevSong()">⏮️</button>
+            <button class="music-btn" id="playBtn" onclick="togglePlay()">▶️</button>
+            <button class="music-btn" onclick="nextSong()">⏭️</button>
+        </div>
+        <div class="progress-bar" onclick="seekSong(event)">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="music-info" id="songInfo">🎵 Click play para iniciar</div>
+        <div class="volume-control">
+            <input type="range" min="0" max="100" value="70" class="volume-slider" id="volumeSlider">
+        </div>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="audio1" loop><source src="./musica/mi-nina-bonita.mp3" type="audio/mpeg"></audio>
+    <audio id="audio2" loop><source src="./musica/earth-angel.mp3" type="audio/mpeg"></audio>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Nuestro Amor</h1>
+            <p class="hero-subtitle">Un viaje que comenzó con una mirada</p>
+            <p class="hero-date">8 de Mayo, 2025</p>
+        </div>
+        <div class="scroll-indicator"></div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="stats-container" id="stats"></div>
+    </section>
+
+    <!-- Bible Section -->
+    <section class="bible-section">
+        <div class="bible-container">
+            <div class="bible-icon">📖</div>
+            <p class="bible-verse">"Como un lirio entre los espinos, así es mi amada entre las jóvenes"</p>
+            <p class="bible-reference">Cantares 2:2 — Traducción del Nuevo Mundo</p>
+        </div>
+    </section>
+
+    <!-- Carousel Section -->
+    <section class="carousel-section">
+        <h2 class="section-title">Nuestros Momentos</h2>
+        <div class="carousel-container">
+            <div class="carousel-track" id="carouselTrack">
+                <div class="carousel-slide"><img src="./imagenes/foto1.jpeg" alt="Momento 1"></div>
+                <div class="carousel-slide"><img src="./imagenes/foto2.jpeg" alt="Momento 2"></div>
+                <div class="carousel-slide"><img src="./imagenes/foto3.jpeg" alt="Momento 3"></div>
+                <div class="carousel-slide"><img src="./imagenes/foto4.jpeg" alt="Momento 4"></div>
+                <div class="carousel-slide"><img src="./imagenes/foto5.jpeg" alt="Momento 5"></div>
+                <div class="carousel-slide"><img src="./imagenes/foto6.jpeg" alt="Momento 6"></div>
+                <div class="carousel-slide"><img src="./imagenes/foto7.jpeg" alt="Momento 7"></div>
+                <div class="carousel-slide"><img src="./imagenes/foto8.jpeg" alt="Momento 8"></div>
+            </div>
+            <div class="carousel-controls">
+                <button class="carousel-btn" id="prevBtnCarousel">‹</button>
+                <button class="carousel-btn" id="nextBtnCarousel">›</button>
+            </div>
+            <div class="carousel-indicators" id="indicators"></div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section">
+        <h2 class="section-title">Nuestra Historia</h2>
+        <div class="timeline-container">
+            <div class="timeline-item">
+                <div class="timeline-date">
+                    <div class="timeline-date-number">08</div>
+                    <div class="timeline-date-text">Mayo 2025</div>
+                </div>
+                <div class="timeline-line"><div class="timeline-dot"></div></div>
+                <div class="timeline-content">
+                    <h3>Una Decisión Valiente</h3>
+                    <p>Frente a las adversidades y los desafíos, elegimos estar juntos. Una decisión que tomamos con el corazón, sabiendo que nuestro amor era más fuerte que cualquier obstáculo.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">
+                    <div class="timeline-date-number">∞</div>
+                    <div class="timeline-date-text">Cada Día</div>
+                </div>
+                <div class="timeline-line"><div class="timeline-dot"></div></div>
+                <div class="timeline-content">
+                    <h3>Construyendo Recuerdos</h3>
+                    <p>Cada sonrisa compartida, cada abrazo, cada conversación profunda. Los momentos pequeños que se convierten en grandes memorias.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">
+                    <div class="timeline-date-number">Hoy</div>
+                    <div class="timeline-date-text">2026</div>
+                </div>
+                <div class="timeline-line"><div class="timeline-dot"></div></div>
+                <div class="timeline-content">
+                    <h3>Nuestro Presente</h3>
+                    <p>Más enamorados que nunca, con sueños compartidos y un futuro brillante por delante. Cada día contigo es un regalo.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">
+                    <div class="timeline-date-number">∞</div>
+                    <div class="timeline-date-text">Siempre</div>
+                </div>
+                <div class="timeline-line"><div class="timeline-dot"></div></div>
+                <div class="timeline-content">
+                    <h3>Nuestro Futuro</h3>
+                    <p>Aventuras por vivir, sueños por cumplir, y un amor que seguirá creciendo cada día. Juntos, hacia la eternidad.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Message Section -->
+    <section class="message-section">
+        <div class="message-container">
+            <h2 class="message-title">Para Ti, Mi Amor</h2>
+            <p class="message-text">
+                Cada momento a tu lado ha sido un regalo que atesoro profundamente. 
+                Desde aquel 8 de mayo, mi vida se transformó de maneras que nunca imaginé posibles. 
+                Tu risa ilumina mis días más oscuros, tu abrazo es mi refugio, y tu amor es mi mayor certeza.
+            </p>
+            <p class="message-text">
+                Gracias por ser mi compañera en esta aventura, por creer en nosotros cuando parecía difícil, 
+                y por construir conmigo un amor que va más allá de las palabras.
+            </p>
+            <p class="message-highlight">Contigo, cada día es extraordinario</p>
+        </div>
+    </section>
+
+    <!-- Memories Section -->
+    <section class="memories-section">
+        <h2 class="section-title">Lo Que Amo de Nosotros</h2>
+        <div class="memories-grid">
+            <div class="memory-card">
+                <div class="memory-icon">😊</div>
+                <h3 class="memory-title">Tu Sonrisa</h3>
+                <p class="memory-text">Esa sonrisa que ilumina cualquier día gris y hace que todo valga la pena.</p>
+            </div>
+            <div class="memory-card">
+                <div class="memory-icon">🤝</div>
+                <h3 class="memory-title">Nuestra Complicidad</h3>
+                <p class="memory-text">Las miradas que lo dicen todo sin necesidad de palabras, nuestro lenguaje único.</p>
+            </div>
+            <div class="memory-card">
+                <div class="memory-icon">🌟</div>
+                <h3 class="memory-title">Tus Sueños</h3>
+                <p class="memory-text">Ver tus ojos brillar cuando hablas de tus metas me hace amarte aún más.</p>
+            </div>
+            <div class="memory-card">
+                <div class="memory-icon">🎭</div>
+                <h3 class="memory-title">Nuestras Aventuras</h3>
+                <p class="memory-text">Cada salida juntos es una nueva historia que atesorar para siempre.</p>
+            </div>
+            <div class="memory-card">
+                <div class="memory-icon">💬</div>
+                <h3 class="memory-title">Nuestras Conversaciones</h3>
+                <p class="memory-text">Esas charlas profundas que duran horas y donde el tiempo deja de existir.</p>
+            </div>
+            <div class="memory-card">
+                <div class="memory-icon">🌈</div>
+                <h3 class="memory-title">Tu Esencia</h3>
+                <p class="memory-text">Esa forma única que tienes de ver el mundo y de hacer todo más especial.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <section class="footer">
+        <div class="footer-heart">❤️</div>
+        <h2 class="footer-title">Feliz Aniversario</h2>
+        <p class="footer-date">8 de Mayo, 2025 — Por Siempre</p>
+    </section>
+
+    <script>
+        // Music Player
+        const songs = [
+            { name: "Mi Niña Bonita - Chino y Nacho", audio: document.getElementById('audio1') },
+            { name: "Earth Angel - Marvin Berry", audio: document.getElementById('audio2') }
+        ];
+        let currentSongIndex = 0;
+        let isPlaying = false;
+        let currentAudio = songs[0].audio;
+        songs.forEach(song => song.audio.volume = 0.7);
+
+        function togglePlay() {
+            const playBtn = document.getElementById('playBtn');
+            const songInfo = document.getElementById('songInfo');
+            if (!isPlaying) {
+                currentAudio.play();
+                playBtn.textContent = '⏸️';
+                songInfo.textContent = `🎵 ${songs[currentSongIndex].name}`;
+                isPlaying = true;
+            } else {
+                currentAudio.pause();
+                playBtn.textContent = '▶️';
+                isPlaying = false;
+            }
+        }
+
+        function nextSong() {
+            currentAudio.pause();
+            currentAudio.currentTime = 0;
+            currentSongIndex = (currentSongIndex + 1) % songs.length;
+            currentAudio = songs[currentSongIndex].audio;
+            if (isPlaying) {
+                currentAudio.play();
+                document.getElementById('songInfo').textContent = `🎵 ${songs[currentSongIndex].name}`;
+            }
+        }
+
+        function prevSong() {
+            currentAudio.pause();
+            currentAudio.currentTime = 0;
+            currentSongIndex = (currentSongIndex - 1 + songs.length) % songs.length;
+            currentAudio = songs[currentSongIndex].audio;
+            if (isPlaying) {
+                currentAudio.play();
+                document.getElementById('songInfo').textContent = `🎵 ${songs[currentSongIndex].name}`;
+            }
+        }
+
+        document.getElementById('volumeSlider').addEventListener('input', function(e) {
+            songs.forEach(song => song.audio.volume = e.target.value / 100);
+        });
+
+        songs.forEach(song => {
+            song.audio.addEventListener('timeupdate', function() {
+                if (song.audio === currentAudio) {
+                    const progress = (song.audio.currentTime / song.audio.duration) * 100;
+                    document.getElementById('progressFill').style.width = progress + '%';
+                }
+            });
+        });
+
+        function seekSong(event) {
+            const progressBar = event.currentTarget;
+            const clickX = event.offsetX;
+            const width = progressBar.offsetWidth;
+            currentAudio.currentTime = (clickX / width) * currentAudio.duration;
+        }
+
+        // Stats Counter
+        function updateStats() {
+            const startDate = new Date('2025-05-08T00:00:00');
+            const now = new Date();
+            const diff = now - startDate;
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('stats').innerHTML = `
+                <div class="stat-item"><div class="stat-number">${days}</div><div class="stat-label">Días</div></div>
+                <div class="stat-item"><div class="stat-number">${hours}</div><div class="stat-label">Horas</div></div>
+                <div class="stat-item"><div class="stat-number">${minutes}</div><div class="stat-label">Minutos</div></div>
+                <div class="stat-item"><div class="stat-number">${seconds}</div><div class="stat-label">Segundos</div></div>
+            `;
+        }
+        updateStats();
+        setInterval(updateStats, 1000);
+
+        // Carousel
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const totalSlides = slides.length;
+
+        const indicatorsContainer = document.getElementById('indicators');
+        for (let i = 0; i < totalSlides; i++) {
+            const indicator = document.createElement('div');
+            indicator.className = 'indicator';
+            indicator.addEventListener('click', () => goToSlide(i));
+            indicatorsContainer.appendChild(indicator);
+        }
+
+        function updateCarousel() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active', 'prev', 'next', 'hidden');
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                } else if (index === (currentSlide - 1 + totalSlides) % totalSlides) {
+                    slide.classList.add('prev');
+                } else if (index === (currentSlide + 1) % totalSlides) {
+                    slide.classList.add('next');
+                } else {
+                    slide.classList.add('hidden');
+                }
+            });
+            document.querySelectorAll('.indicator').forEach((indicator, index) => {
+                indicator.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        function nextSlideCarousel() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateCarousel();
+        }
+
+        function prevSlideCarousel() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+        }
+
+        document.getElementById('nextBtnCarousel').addEventListener('click', nextSlideCarousel);
+        document.getElementById('prevBtnCarousel').addEventListener('click', prevSlideCarousel);
+
+        let autoplay = setInterval(nextSlideCarousel, 5000);
+        document.querySelector('.carousel-container').addEventListener('mouseenter', () => clearInterval(autoplay));
+        document.querySelector('.carousel-container').addEventListener('mouseleave', () => autoplay = setInterval(nextSlideCarousel, 5000));
+        slides.forEach(slide => slide.addEventListener('click', nextSlideCarousel));
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') prevSlideCarousel();
+            if (e.key === 'ArrowRight') nextSlideCarousel();
+        });
+
+        updateCarousel();
+
+        document.querySelector('.scroll-indicator').addEventListener('click', () => {
+            document.querySelector('.stats-section').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
